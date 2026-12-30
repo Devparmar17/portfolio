@@ -4,6 +4,8 @@ import { Poppins } from "next/font/google";
 
 import ThemeProvider from "@/components/providers/ThemeProvider";
 import Preloader from "@/components/ui/Preloader";
+import ScrollRail from "@/components/ui/ScrollRail";
+import ThemeFx from "@/components/ui/ThemeFx";
 import { contact, profile, siteUrl, socials } from "@/data/portfolio";
 import "./globals.css";
 
@@ -125,7 +127,17 @@ export default function RootLayout({ children }) {
           />
         </noscript>
 
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          {/*
+            Both live here rather than beside the controls that drive them:
+            the navbar is transformed when it hides, and a transformed
+            ancestor makes position: fixed resolve against that ancestor
+            instead of the viewport.
+          */}
+          <ThemeFx />
+          <ScrollRail />
+        </ThemeProvider>
         <script
           type="application/ld+json"
           // Static, locally-authored object - no user input reaches this.

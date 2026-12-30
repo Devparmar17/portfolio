@@ -2,21 +2,21 @@ import { cn } from "@/lib/utils";
 
 const base =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium " +
-  "transition-all duration-200 shrink-0 disabled:opacity-60 disabled:pointer-events-none " +
+  "rubber shrink-0 disabled:opacity-60 disabled:pointer-events-none " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring " +
   "focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 const variants = {
   /* Filled pill - the primary call to action. */
   primary:
-    "rounded-full bg-foreground text-background hover:bg-foreground/90 border-0 px-6 shadow-sm active:scale-95",
+    "rounded-full bg-foreground text-background hover:bg-foreground/90 border-0 px-6 shadow-sm",
   /* Outlined pill - secondary actions sitting next to a primary. */
   outline:
     "rounded-full border border-border/80 bg-background text-muted-foreground " +
-    "hover:text-foreground hover:bg-muted/50 px-6 shadow-sm active:scale-95",
+    "hover:text-foreground hover:bg-muted/50 px-6 shadow-sm",
   /* Square solid button - used in the navbar. */
   solid:
-    "rounded-md bg-primary text-primary-foreground hover:bg-primary/90 px-4 shadow-sm active:scale-[0.98]",
+    "rounded-md bg-primary text-primary-foreground hover:bg-primary/90 px-4 shadow-sm",
   /* Bare button - theme toggle, menu trigger. */
   ghost:
     "rounded-md text-muted-foreground hover:text-foreground hover:bg-accent",

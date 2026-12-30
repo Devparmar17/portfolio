@@ -97,7 +97,7 @@ export default function ProjectCard({ project }) {
     "border border-border/80 bg-background text-muted-foreground hover:text-foreground hover:bg-muted/50 shadow-sm";
   const ctaBase = cn(
     "inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full text-sm font-medium",
-    "transition-all duration-200 active:scale-95",
+    "rubber",
     // The arrow leans the way it points when the button is hovered.
     "[&>svg]:transition-transform [&>svg]:duration-200 [&>svg]:ease-out",
     "hover:[&>svg]:translate-x-0.5 hover:[&>svg]:-translate-y-0.5",
@@ -142,12 +142,14 @@ export default function ProjectCard({ project }) {
               target="_blank"
               rel="noopener noreferrer"
               style={brandStyle("live")}
-              className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-foreground text-background text-sm font-semibold shadow-sm transition-all duration-200 hover:bg-foreground/90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="rubber inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-foreground text-background text-sm font-semibold shadow-sm hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <LiveDot />
               MVP App
               <ArrowUpRight className="brand-icon w-4 h-4" aria-hidden="true" />
-              <span className="sr-only">- opens {project.title} in a new tab</span>
+              <span className="sr-only">
+                - opens {project.title} in a new tab
+              </span>
             </a>
           ) : null}
 
@@ -184,7 +186,6 @@ export default function ProjectCard({ project }) {
               </span>
             </a>
           ) : null}
-
         </div>
       </div>
     </article>
